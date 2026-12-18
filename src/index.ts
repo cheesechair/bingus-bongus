@@ -15,6 +15,28 @@ const app = new App({
         }
     });
 
+    app.message('ping!', async ({message, say}) => {
+        if (
+            message.subtype === undefined ||
+            message.subtype === 'bot_message' ||
+            message.subtype === 'file_share' ||
+            message.subtype === 'thread_broadcast'
+        ) {
+            await say(`pong!`)
+        }
+    });
+
+    app.message('bingus', async ({message, say}) => {
+        if (
+            message.subtype === undefined ||
+            message.subtype === 'bot_message' ||
+            message.subtype === 'file_share' ||
+            message.subtype === 'thread_broadcast'
+        ) {
+            await say(`bongus`)
+        }
+    });
+
     await app.start(process.env.PORT || 3000);
 
     app.logger.info('bot is running!!! yay!');
