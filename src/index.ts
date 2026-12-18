@@ -49,8 +49,9 @@ const app = new App({
     });
 
     app.command('/bnuy', async ({ command, ack, respond }) => {
-        await arch();
-        await respond(`<https://files.catbox.moe/2zrznh.jpg|bnuy>`)
+        await ack();
+        
+        await respond(`<https://files.catbox.moe/2zrznh.jpg|bnuy>`);
     })
 
     await app.start(process.env.PORT || 3000);
