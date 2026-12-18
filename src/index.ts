@@ -37,6 +37,17 @@ const app = new App({
         }
     });
 
+    app.message('bnuy', async ({message, say}) => {
+        if (
+            message.subtype === undefined ||
+            message.subtype === 'bot_message' ||
+            message.subtype === 'file_share' ||
+            message.subtype === 'thread_broadcast'
+        ) {
+            await say(`<https://files.catbox.moe/2zrznh.jpg|bnuy>`)
+        }
+    });
+
     await app.start(process.env.PORT || 3000);
 
     app.logger.info('bot is running!!! yay!');
