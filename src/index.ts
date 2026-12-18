@@ -9,7 +9,13 @@ const app = new App({
 });
 
 (async () => {
-await app.start(process.env.PORT || 3000);
+    app.event('member_joined_channel', async ({ event, say }) => {
+        if (event.channel === process.env.CHANNEL_ID) {
+            await say(`haii!!! welcome <@${event.user}>!!! https://files.catbox.moe/loovmi.jpg`)
+        }
+    });
 
-app.logger.info('bot is running!!! yay!');
+    await app.start(process.env.PORT || 3000);
+
+    app.logger.info('bot is running!!! yay!');
 })();
